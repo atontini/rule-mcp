@@ -37,3 +37,17 @@ test("server.json version tracks package.json", () => {
 
   assert.equal(server.version, manifest.version, "tag, package.json and server.json must agree");
 });
+
+/**
+ * The entry describes no install route it cannot serve.
+ *
+ * ADR 245 decided that nothing goes to npm, and `npm view rule-mcp` answers 404.
+ * The registry schema makes `packages` and `remotes` optional, so an entry with
+ * neither is valid; an entry with an npm `packages` row advertises a package
+ * nobody can install. Restore the array only together with a published package.
+ */
+test("server.json advertises no package while none is published", () => {
+  const server = JSON.parse(readFileSync(join(root, "server.json"), "utf8"));
+
+  assert.equal(server.packages, undefined, "a `packages` row names a registry package; none exists (ADR 245)");
+});

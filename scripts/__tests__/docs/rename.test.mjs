@@ -74,5 +74,9 @@ test("package and registry metadata carry the RuleMCP identity", () => {
   const server = JSON.parse(readFileSync(`${ROOT}/server.json`, "utf8"));
   assert.equal(server.name, "io.github.pixu1980/rule-mcp");
   assert.equal(server.title, "RuleMCP");
-  assert.equal(server.packages[0].identifier, "rule-mcp");
+  assert.equal(server.repository.url, "https://github.com/pixu1980/rule-mcp");
+  // ADR 245 keeps the project out of npm, and `npm view rule-mcp` answers 404, so
+  // the registry entry must describe no package. A `packages` array here would
+  // advertise an install route that does not exist.
+  assert.equal(server.packages, undefined, "the entry declares no registry package: ADR 245 ships a tarball, and no npm package exists");
 });

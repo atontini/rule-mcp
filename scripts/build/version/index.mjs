@@ -11,7 +11,7 @@
  *   node scripts/build/version/index.mjs --apply 1.2.3    writes 1.2.3 everywhere
  *   node scripts/build/version/index.mjs --apply-next     derives that version and writes it
  *
- * `--apply` also stamps server.json packages[].version, inserts a bare
+ * `--apply` stamps the version in every manifest, inserts a bare
  * `## [1.2.3]` heading above the newest release heading, and refreshes the
  * scoop/winget version fields, tarball URLs and hashes from a throwaway
  * pack. It never touches the [Unreleased] section; entries arrive via

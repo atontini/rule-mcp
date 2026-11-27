@@ -34,7 +34,9 @@ export function readVersions() {
   return [
     ["package.json", manifest.version],
     ["server.json", server.version],
-    ...server.packages.map((entry, index) => [`server.json packages[${index}]`, entry.version]),
+    // `packages` is optional and absent while no registry package exists (ADR 245),
+    // so the reader tolerates it instead of demanding a row it cannot serve.
+    ...(server.packages ?? []).map((entry, index) => [`server.json packages[${index}]`, entry.version]),
     ...workspaceManifests(root).map((file) => [file, JSON.parse(read(file)).version]),
     ["CHANGELOG.md", newest],
   ];
