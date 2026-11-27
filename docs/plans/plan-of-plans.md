@@ -45,6 +45,8 @@ Branch history that motivated stages 1-5 (2026-10-21) lives in git and in ADR 17
 | Collapse the area and persona command families | _(retired)_ | done → ADR 252 | WS1-T1..T7 open |
 | Engineering plan from the prompt corpus | _(retired)_ | done → ADR 252 | WS0-T1..T2, WS1-T1..T4, WS2-T1..T4, WS3-T1..T3, WS4-T1..T3, WS5-T1..T3 |
 | Distribute through Homebrew and the Windows channels | `_package-manager-distribution.md` | `planned` | WS1-T1..T2, WS2-T1..T3, WS3-T1..T3, WS4-T1..T3, WS5-T1..T2, WS6-T1..T2 |
+| GitHub backlog: a green main, three external PRs and the TokenSave hardening issue | `_github-backlog.md` | `in-progress` | WS0-T1..T4 green main, WS1-T1..T4 three PRs (WS1-T1 BLOCKED on the #17 author), WS2-T1..T3 fork CI, WS3-T1 done / T2..T3 dependabot, WS4-T1..T6 TokenSave, WS5-T1..T3 closeout |
+| Uninstall completeness: no file rule-mcp wrote outlives it | `_uninstall-completeness.md` | `planned` | WS1-T1..T3 owned-path list, WS2-T1..T4 sweep, WS3-T1..T3 doctor row, WS4-T1..T3 labels and scope, WS5-T1..T3 tests |
 
 ## 2 - What this file is not
 
@@ -152,6 +154,8 @@ Run only when WS-A/B/C are idle on the shared files in section 8. The OSS and su
 - [x] [`_command-surface-collapse.md`](_command-surface-collapse.md) - WS1-T1..T7 open; retired → [ADR 252](../adr/252-close-out-plan-command-surface-collapse.md).
 - [x] [`_prompt-corpus-engineering.md`](_prompt-corpus-engineering.md) - WS0-T1..T2, WS1-T1..T4, WS2-T1..T4, WS3-T1..T3, WS4-T1..T3, WS5-T1..T3; retired → [ADR 252](../adr/252-close-out-plan-prompt-corpus-engineering.md).
 - [ ] [`_package-manager-distribution.md`](_package-manager-distribution.md) - WS1-T1..T2, WS2-T1..T3, WS3-T1..T3, WS4-T1..T3, WS5-T1..T2, WS6-T1..T2.
+- [ ] [`_github-backlog.md`](_github-backlog.md) - WS0-T1..T4 green main, WS1-T1..T4 three PRs (WS1-T1 BLOCKED on the #17 author), WS2-T1..T3 fork CI, WS3-T1 done / T2..T3 dependabot, WS4-T1..T6 TokenSave, WS5-T1..T3 closeout.
+- [ ] [`_uninstall-completeness.md`](_uninstall-completeness.md) - WS1-T1..T3 owned-path list, WS2-T1..T4 sweep, WS3-T1..T3 doctor row, WS4-T1..T3 labels and scope, WS5-T1..T3 tests.
 
 ### WS-G — ASD-STE100 writing and AI plan shape
 
