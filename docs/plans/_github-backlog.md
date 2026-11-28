@@ -39,8 +39,8 @@ WS4 TokenSave hardening --> WS5 close the loop
 ## WS0 A green main before anything else
 
 - [x] WS0-T1 Decide the `server.json` registry contract and write it down: the registry entry names an npm package that does not exist, so either the project publishes one or the entry stops describing one. Whichever way, the two readers (`scripts/build/version/_commands.mjs:37`) and the two assertions (`scripts/__tests__/docs/rename.test.mjs:77`, `scripts/__tests__/docs/version-sync.test.mjs:72`) must agree with the file on disk, and `node scripts/build/version/index.mjs --check` must exit 0.
-- [ ] WS0-T2 Split `packages/mcp/tools/next/__tests__/_step.test.mjs` (175 lines) into two files. The ratchet grandfathers pre-existing offenders only, so a new entry is not the fix.
-- [ ] WS0-T3 Re-measure branch coverage once the two failing tests pass. 91.87% (12733/13859) against a 92% floor is 18 branches; name the files that fell rather than lowering the floor.
+- [x] WS0-T2 Split `packages/mcp/tools/next/__tests__/_step.test.mjs` (175 lines) into two files. The ratchet grandfathers pre-existing offenders only, so a new entry is not the fix.
+- [x] WS0-T3 Re-measure branch coverage once the two failing tests pass. 91.87% (12733/13859) against a 92% floor is 18 branches; name the files that fell rather than lowering the floor. MEASURED 2026-11-27 with `pnpm test:coverage`, the exact CI step: **92.02% (12801/13911)**, exit 0, suite green (3327 pass, 0 fail, 4 skipped). No file to name, because the floor is global and it holds. The margin is **2.88 branches**, so the next test that deletes a covered branch breaks the gate. The target stays 95% (`BRANCH_TARGET`).
 - [ ] WS0-T4 Confirm `pages.yml` publishes again after WS0-T1..T3, so the site stops being stale.
 
 ## WS1 Land the three external pull requests
