@@ -25,6 +25,10 @@ const result = spawnSync(
     "node_modules/c8/bin/c8.js",
     "--reporter",
     "text-summary",
+    // The summary alone cannot name the files that fell, so the gate prints the
+    // whole per-file table too. TDD rule: a red coverage gate names its files.
+    "--reporter",
+    "text",
     "--include",
     "packages/mcp/**",
     "--include",
