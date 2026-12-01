@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                     | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [253](253-the-coverage-gate-names-its-files-and-remediation-is-a-pin-not-a-lower-floor.md)                              | The coverage gate names its files and remediation is a pin, not a lower floor                             | 2026-12-01 | accepted   | ci, coverage, dependencies, release                                                 |
 | [252](252-close-out-plan-prompt-corpus-engineering.md)                                                                  | Close out plan _prompt-corpus-engineering                                                                 | 2026-11-25 | accepted   | docs, closeout, plan                                                                |
 | [251](251-signal-a-dev-server-only-against-a-record-it-can-prove.md)                                                    | Signal a dev server only against a record it can prove                                                    | 2026-11-24 | accepted   | cli, devserver, process                                                             |
 | [250](250-ship-the-help-guard-only-to-hosts-that-cannot-answer-help-themselves.md)                                      | Ship the help guard only to hosts that cannot answer help themselves                                      | 2026-11-24 | accepted   | cli, agent-commands, surface                                                        |
@@ -268,6 +269,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [253](253-the-coverage-gate-names-its-files-and-remediation-is-a-pin-not-a-lower-floor.md)                              | The coverage step reports twice: text-summary and text, so a red gate names the files it counted.                                                                                                                               | Positive: a red gate is now actionable from its own log, main is green on all 13 jobs, pages publishes from the commit that turned it green, and the audit gate reads a resolved tree with no advisory.                         |
 | [252](252-close-out-plan-prompt-corpus-engineering.md)                                                                  | Fold the record into this ADR and the session handoff, then delete the source file.                                                                                                                                             | docs/plans/_prompt-corpus-engineering.md is gone from the tree; this ADR keeps what it delivered and the handoff of this session names it.                                                                                      |
 | [251](251-signal-a-dev-server-only-against-a-record-it-can-prove.md)                                                    | A start records what it launched in the runtime state directory: the port, the pid, the command line, the working directory and the start time.                                                                                 | Positive: every stop is auditable, and a stale record refuses instead of killing a stranger.                                                                                                                                    |
 | [250](250-ship-the-help-guard-only-to-hosts-that-cannot-answer-help-themselves.md)                                      | The guard travels with a per-target flag.                                                                                                                                                                                       | Positive: the transcript shows only the task on Pi and opencode, and every non-help invocation carries no usage block.                                                                                                          |
@@ -818,6 +820,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### release
 
+- [253](253-the-coverage-gate-names-its-files-and-remediation-is-a-pin-not-a-lower-floor.md) The coverage gate names its files and remediation is a pin, not a lower floor
 - [245](245-the-release-asset-is-the-source-tree-built-with-pnpm-and-a-tag-needs-no-signatur.md) The release asset is the source tree, built with pnpm, and a tag needs no signature
 - [240](240-the-repository-stays-pixu1980-rule-mcp-and-the-registry-name-is-io-github-pixu19.md) The repository stays pixu1980/rule-mcp and the registry name is io.github.pixu1980/rule-mcp
 - [239](239-publish-an-npm-placeholder-to-reserve-the-rule-mcp-name.md) Publish an npm placeholder to reserve the rule-mcp name
@@ -1014,6 +1017,19 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [052](052-plans-carry-nested-sub-steps-and-an-exhaustiveness-mandate.md) Plans carry nested sub-steps and an exhaustiveness mandate
 - [051](051-persona-plans-are-checklists-with-marks-that-survive-the-sync.md) Persona plans are checklists with marks that survive the sync
 
+### ci
+
+- [253](253-the-coverage-gate-names-its-files-and-remediation-is-a-pin-not-a-lower-floor.md) The coverage gate names its files and remediation is a pin, not a lower floor
+- [245](245-the-release-asset-is-the-source-tree-built-with-pnpm-and-a-tag-needs-no-signatur.md) The release asset is the source tree, built with pnpm, and a tag needs no signature
+- [165](165-retire-the-codeql-workflow-until-code-scanning-is-available.md) Retire the CodeQL workflow until code scanning is available
+- [164](164-drop-the-dco-sign-off-requirement.md) Drop the DCO sign-off requirement
+- [068](068-coverage-wave-five-raises-the-branch-floor-to-91.md) Coverage wave five raises the branch floor to 91
+- [061](061-coverage-wave-four-holds-the-floor-at-90-and-fixes-the-daemon-status-platform-de.md) Coverage wave four holds the floor at 90 and fixes the daemon status platform defect
+- [057](057-coverage-floor-raised-to-90.md) Coverage floor raised to 90
+- [056](056-coverage-floor-raised-to-89-toward-the-95-endpoint.md) Coverage floor raised to 89 toward the 95 endpoint
+- [055](055-coverage-floor-raised-to-87-95-remains-the-ratchet-endpoint.md) Coverage floor raised to 87; 95 remains the ratchet endpoint
+- [054](054-glob-suite-runner-colocated-tests-and-a-branch-coverage-ratchet.md) Glob suite runner, co-located tests, and a branch-coverage ratchet
+
 ### personas
 
 - [124](124-rename-rule-mcp-tool-plan-docs-to-rule-mcp-tool-impersonation.md) Rename rule_tool_plan_docs to rule_tool_impersonation
@@ -1052,18 +1068,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [035](035-strengthen-typescript-discipline-for-large-codebases.md) Strengthen TypeScript discipline for large codebases
 - [019](019-add-rule-mcp-toolchain-commits-skill-for-atomic-conventional-commits-with-mandatory-s.md) Add rule-toolchain-commits skill for atomic conventional commits with mandatory scope
 - [007](007-toolchain-vite.md) Toolchain Skill Isolation (Vite)
-
-### ci
-
-- [245](245-the-release-asset-is-the-source-tree-built-with-pnpm-and-a-tag-needs-no-signatur.md) The release asset is the source tree, built with pnpm, and a tag needs no signature
-- [165](165-retire-the-codeql-workflow-until-code-scanning-is-available.md) Retire the CodeQL workflow until code scanning is available
-- [164](164-drop-the-dco-sign-off-requirement.md) Drop the DCO sign-off requirement
-- [068](068-coverage-wave-five-raises-the-branch-floor-to-91.md) Coverage wave five raises the branch floor to 91
-- [061](061-coverage-wave-four-holds-the-floor-at-90-and-fixes-the-daemon-status-platform-de.md) Coverage wave four holds the floor at 90 and fixes the daemon status platform defect
-- [057](057-coverage-floor-raised-to-90.md) Coverage floor raised to 90
-- [056](056-coverage-floor-raised-to-89-toward-the-95-endpoint.md) Coverage floor raised to 89 toward the 95 endpoint
-- [055](055-coverage-floor-raised-to-87-95-remains-the-ratchet-endpoint.md) Coverage floor raised to 87; 95 remains the ratchet endpoint
-- [054](054-glob-suite-runner-colocated-tests-and-a-branch-coverage-ratchet.md) Glob suite runner, co-located tests, and a branch-coverage ratchet
 
 ### hooks
 
@@ -1120,6 +1124,16 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [186](186-write-adrs-when-a-policy-says-so-at-handoff-by-default.md) Write ADRs when a policy says so at handoff by default
 - [126](126-close-features-only-after-persisting-the-final-handoff-and-consolidate-the-featu.md) Close features only after persisting the final handoff and consolidate the feature by default
 
+### coverage
+
+- [253](253-the-coverage-gate-names-its-files-and-remediation-is-a-pin-not-a-lower-floor.md) The coverage gate names its files and remediation is a pin, not a lower floor
+- [068](068-coverage-wave-five-raises-the-branch-floor-to-91.md) Coverage wave five raises the branch floor to 91
+- [061](061-coverage-wave-four-holds-the-floor-at-90-and-fixes-the-daemon-status-platform-de.md) Coverage wave four holds the floor at 90 and fixes the daemon status platform defect
+- [057](057-coverage-floor-raised-to-90.md) Coverage floor raised to 90
+- [056](056-coverage-floor-raised-to-89-toward-the-95-endpoint.md) Coverage floor raised to 89 toward the 95 endpoint
+- [055](055-coverage-floor-raised-to-87-95-remains-the-ratchet-endpoint.md) Coverage floor raised to 87; 95 remains the ratchet endpoint
+- [054](054-glob-suite-runner-colocated-tests-and-a-branch-coverage-ratchet.md) Glob suite runner, co-located tests, and a branch-coverage ratchet
+
 ### hosts
 
 - [220](220-attribution-is-one-table-row-per-agent-and-an-undocumented-agent-is-left-alone.md) Attribution is one table row per agent, and an undocumented agent is left alone
@@ -1148,15 +1162,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [014](014-skill-routing-turborepo-monorepo-pipeline-caching-parallel.md) Skill routing: Turborepo monorepo pipeline caching parallel builds
 - [013](013-skill-routing-eslint-flat-config-for-typescript-react-proje.md) Skill routing: ESLint flat config for TypeScript React project
 - [012](012-skill-routing-typescript-tsconfig-strict-mode-configuration.md) Skill routing: TypeScript tsconfig strict mode configuration
-
-### coverage
-
-- [068](068-coverage-wave-five-raises-the-branch-floor-to-91.md) Coverage wave five raises the branch floor to 91
-- [061](061-coverage-wave-four-holds-the-floor-at-90-and-fixes-the-daemon-status-platform-de.md) Coverage wave four holds the floor at 90 and fixes the daemon status platform defect
-- [057](057-coverage-floor-raised-to-90.md) Coverage floor raised to 90
-- [056](056-coverage-floor-raised-to-89-toward-the-95-endpoint.md) Coverage floor raised to 89 toward the 95 endpoint
-- [055](055-coverage-floor-raised-to-87-95-remains-the-ratchet-endpoint.md) Coverage floor raised to 87; 95 remains the ratchet endpoint
-- [054](054-glob-suite-runner-colocated-tests-and-a-branch-coverage-ratchet.md) Glob suite runner, co-located tests, and a branch-coverage ratchet
 
 ### install
 
