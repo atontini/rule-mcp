@@ -44,6 +44,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick WS0-T4 now that pages publishes from green main (`df62ff7`)
 - **handoff**: keep the ADR placeholders inside code spans (`19a750a`)
 - **plans**: tick WS0-T2 and WS0-T3 and record the coverage margin (`d6c1056`)
 - **plans**: plan the GitHub backlog and the uninstall leftovers (`12378fc`)
