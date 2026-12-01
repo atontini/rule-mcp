@@ -17,6 +17,11 @@ test("a blank or broken string is no policy", () => {
   assert.equal(parsePolicyDocument("nonsense"), null);
 });
 
+test("a parsed value that is not an object is no policy", () => {
+  assert.equal(parsePolicyDocument(["full"]), null);
+  assert.equal(parsePolicyDocument(3), null);
+});
+
 test("a bare level is a policy with no categories", () => {
   assert.deepEqual(parsePolicyDocument("full"), { default: "full", categories: {} });
 });

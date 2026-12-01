@@ -45,6 +45,16 @@ test("the first free port skips what is taken", () => {
   assert.equal(scanRange(listenPorts({ run })).firstFree, 3002);
 });
 
+test("a listener the OS reports twice is counted once", () => {
+  const duplicated = `${LSOF}\nnode    72891  user   24u  IPv4 0x1235      0t0  TCP *:3000 (LISTEN)`;
+
+  assert.deepEqual(
+    listenPorts({ run: (file) => (file === "lsof" ? duplicated : "") }).listeners.map((entry) => entry.port),
+    [3000, 3001, 7000],
+    "the duplicate 3000 row adds nothing",
+  );
+});
+
 test("a machine without lsof reports unknown, never free", () => {
   const scanned = scanRange(
     listenPorts({
