@@ -1,0 +1,70 @@
+name: TokenSave compatibility
+
+on:
+  pull_request:
+    paths:
+      - "packages/mcp/**"
+      - ".github/workflows/tokensave.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            release: v7.17.3
+            asset: tokensave-v7.17.3-x86_64-linux.tar.gz
+            sha256: d9e06f78e29c4270b58d568c792390df6e9c7e4abd5d6f8f5cb43f56e8824ef5
+          - os: ubuntu-latest
+            release: v7.18.0
+            asset: tokensave-v7.18.0-x86_64-linux.tar.gz
+            sha256: aa44208157c0e05109829e8b4b1121a70024c6d4cabe653fd59036a668cdbce7
+          - os: macos-15
+            release: v7.18.0
+            asset: tokensave-v7.18.0-aarch64-macos.tar.gz
+            sha256: 0dbac88db94c1436635e7d95551eb8e16057d8600adbd939618b73d79e58c631
+          - os: windows-latest
+            release: v7.17.3
+            asset: tokensave-v7.17.3-x86_64-windows.zip
+            sha256: 302bbcf4e8edda204737e2b0e04b6bcabd60a92bdc155bcc9b22b8d79566ecf1
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "26"
+      - name: Install pinned TokenSave release
+        shell: pwsh
+        env:
+          RELEASE: ${{ matrix.release }}
+          ASSET: ${{ matrix.asset }}
+          SHA256: ${{ matrix.sha256 }}
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP $env:ASSET
+          $installDir = Join-Path $env:RUNNER_TEMP 'tokensave integration'
+          New-Item -ItemType Directory -Path $installDir | Out-Null
+          Invoke-WebRequest "https://github.com/aovestdipaperino/tokensave/releases/download/$env:RELEASE/$env:ASSET" -OutFile $archive
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash -ne $env:SHA256) {
+            throw 'TokenSave release checksum mismatch'
+          }
+          if ($IsWindows) {
+            Expand-Archive $archive $installDir
+          } else {
+            tar -xzf $archive -C $installDir
+            if ($LASTEXITCODE -ne 0) { throw 'TokenSave extraction failed' }
+          }
+          $binaryName = if ($IsWindows) { 'tokensave.exe' } else { 'tokensave' }
+          $binary = Get-ChildItem $installDir -Recurse -File -Filter $binaryName | Select-Object -First 1
+          if (!$binary) { throw 'TokenSave executable missing from archive' }
+          $binary.DirectoryName | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+      - name: Run TokenSave integration tests
+        env:
+          RULE_MCP_TEST_TOKENSAVE: "1"
+        run: node --test packages/mcp/core/tokensave/__tests__/_live.test.mjs packages/mcp/cli/__tests__/_init-tokensave-discovery.test.mjs
