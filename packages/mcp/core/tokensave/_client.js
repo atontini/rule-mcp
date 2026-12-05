@@ -57,7 +57,8 @@ export function isUnavailable(result) {
  * @returns {unknown} the parsed payload, the raw text, or `null`
  */
 export function parseToolEnvelope(envelope) {
-  const item = Array.isArray(envelope?.content) && envelope.content.find((entry) => entry?.type === "text" && typeof entry.text === "string");
+  const content = Array.isArray(envelope?.content) ? envelope.content : [];
+  const item = content.find((entry) => entry?.type === "text" && typeof entry.text === "string");
 
   if (!item) {
     return null;
