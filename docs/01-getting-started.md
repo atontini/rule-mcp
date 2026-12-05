@@ -61,10 +61,7 @@ rule-mcp init
 
 Rule MCP checks each tool when it is called. A missing capability leaves the other tools available, regardless of the reported TokenSave version. Rule MCP uses JavaScript fallbacks where available and reports an edit error if it cannot confirm the write. Install the native TokenSave binary on `PATH`. Windows batch wrappers are outside the executable discovery contract.
 
-| TokenSave | Integration CI            |
-| --------- | ------------------------- |
-| 7.17.3    | Linux x64 and Windows x64 |
-| 7.18.0    | Linux x64 and macOS arm64 |
+Integration CI tests the latest stable TokenSave release on Linux x64, macOS arm64 and Windows x64. It runs on pull requests that change the adapter and every week. It verifies each download against the SHA-256 that GitHub publishes for the release. A platform whose build is missing from the release is skipped with a warning.
 
 The local `.tokensave/` directory and the `TOKENSAVE_STATE_DIR` environment variable are hints for hot paths. Public TokenSave status supplies version, active branch and index freshness. If you use an external state directory without a local marker, set `TOKENSAVE_STATE_DIR` in the Rule MCP process. Use `RULE_MCP_NO_TOKENSAVE=1` to disable project graph integration.
 
