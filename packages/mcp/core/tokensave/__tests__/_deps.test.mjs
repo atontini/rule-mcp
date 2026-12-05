@@ -45,3 +45,30 @@ test("reads every manifest field without invoking a subprocess on indexed projec
   });
   assert.deepEqual(manifest, expected);
 });
+
+test("projectManifest reads the detector keys from package.json on an indexed project", () => {
+  const root = project({ name: "graph-probe", dependencies: { vue: "3.0.0" }, devDependencies: { typescript: "5.0.0" }, engines: { node: ">=22" } });
+
+  try {
+    const manifest = projectManifest(root, { probe: () => ({ available: true }) });
+
+    assert.equal(manifest.name, "graph-probe");
+    assert.equal(manifest.dependencies.vue, "3.0.0");
+    assert.equal(manifest.devDependencies.typescript, "5.0.0");
+    assert.equal(manifest.engines.node, ">=22");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("projectManifest reads package.json when the TokenSave client fails", () => {
+  const root = project({ name: "probe" });
+
+  try {
+    const manifest = projectManifest(root, { probe: () => ({ available: true }), client: () => ({ ok: false, unavailable: true, error: "boom" }) });
+
+    assert.equal(manifest.name, "probe");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});

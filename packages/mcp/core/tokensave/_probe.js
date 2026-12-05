@@ -23,8 +23,14 @@ function secondsSince(timestamp) {
   return Number.isFinite(value) && value > 0 ? Math.max(0, Math.floor(Date.now() / 1000) - value) : null;
 }
 
-/** Query authoritative version, branch, and freshness through public status. */
-export async function probeTokensave(projectDir = process.cwd(), { status } = {}) {
+/**
+ * Query authoritative version, branch, and freshness through public status.
+ *
+ * @param {string} [projectDir] - Project root (defaults to cwd)
+ * @param {{ status?: () => Promise<object>, client?: Function }} [options] - An injected status reader, or the client that calls the `status` tool
+ * @returns {Promise<object>} the filesystem probe plus version, branch, freshness and, on failure, `diagnostic`
+ */
+export async function probeTokensave(projectDir = process.cwd(), { status, client = callTool } = {}) {
   const base = probeFilesystem(projectDir);
   const unknown = { ...base, version: null, branch: null, parentBranch: null, staleSeconds: null };
 
@@ -38,7 +44,7 @@ export async function probeTokensave(projectDir = process.cwd(), { status } = {}
     if (status) {
       live = await status();
     } else {
-      const result = await callTool("status", {}, { projectDir });
+      const result = await client("status", {}, { projectDir });
 
       if (!result.ok) {
         return { ...unknown, available: false, diagnostic: result.error };

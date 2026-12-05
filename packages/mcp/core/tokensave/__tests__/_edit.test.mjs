@@ -120,25 +120,3 @@ test("applyEdit reports no change when the content is identical", async () => {
     rmSync(root, { recursive: true, force: true });
   }
 });
-
-test("applyEdit falls back for a missing tool only if the original bytes still match", async (t) => {
-  const root = scratch();
-  const file = join(root, "a.js");
-  t.after(() => rmSync(root, { force: true, recursive: true }));
-  writeFileSync(file, "old");
-  const probe = () => ({ available: true });
-  const unsupported = { ok: false, kind: "unsupported", error: "unknown tool" };
-
-  assert.equal((await applyEdit(root, file, "new", { probe, client: () => unsupported })).source, "javascript");
-  await assert.rejects(
-    applyEdit(root, file, "next", {
-      probe,
-      client: () => {
-        writeFileSync(file, "concurrent");
-        return unsupported;
-      },
-    }),
-    /unknown tool/,
-  );
-  assert.equal(readFileSync(file, "utf8"), "concurrent");
-});

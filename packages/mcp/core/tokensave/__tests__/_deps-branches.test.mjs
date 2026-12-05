@@ -32,3 +32,23 @@ test("no graph reads package.json directly", () => {
 
   assert.deepEqual(manifest, { name: "direct", dependencies: { b: "2" } });
 });
+
+test("an indexed project returns package.json as written, without defaulting missing keys", () => {
+  const root = mkdtempSync(join(tmpdir(), "rule-mcp-deps-branches-"));
+
+  writeFileSync(join(root, "package.json"), JSON.stringify({ name: "app", dependencies: { a: "1" } }));
+
+  const manifest = projectManifest(root, { probe: () => ({ available: true }), client: () => assert.fail("the manifest is read directly") });
+
+  assert.deepEqual(manifest, { name: "app", dependencies: { a: "1" } });
+});
+
+test("a failing TokenSave client still reads package.json", () => {
+  const root = mkdtempSync(join(tmpdir(), "rule-mcp-deps-branches-"));
+
+  writeFileSync(join(root, "package.json"), JSON.stringify({ name: "from-file" }));
+
+  const manifest = projectManifest(root, { probe: () => ({ available: true }), client: () => ({ ok: false }) });
+
+  assert.equal(manifest.name, "from-file");
+});

@@ -12,6 +12,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 
 import { detectProject, detectProjectGraph } from "../../detector/index.js";
+import { projectManifest } from "../_deps.js";
 import { listFiles, walkFiles } from "../_files.js";
 
 /** A scratch project, kept until the test cleans it. */
@@ -35,6 +36,21 @@ test("listFiles produces the same paths with and without the graph", () => {
     const direct = listFiles(dir, { path: "src", probe: () => ({ available: false }) });
 
     assert.deepEqual(graph.files.sort(), direct.files.sort());
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("projectManifest produces the same manifest with and without the graph", () => {
+  const manifest = { name: "p", dependencies: { react: "1" }, devDependencies: { typescript: "5" }, engines: { node: ">=20" } };
+  const dir = scratch((base) => writeFileSync(join(base, "package.json"), JSON.stringify(manifest)));
+
+  try {
+    const graph = projectManifest(dir, { probe: () => ({ available: true }) });
+    const direct = projectManifest(dir, { probe: () => ({ available: false }) });
+
+    assert.deepEqual(graph, direct);
+    assert.deepEqual(direct, manifest);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
