@@ -43,7 +43,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           SUFFIX: ${{ matrix.suffix }}
         run: |
-          $repo = 'aovestdipaperino/tokensave'
+          $repo = 'tokensave-dev/tokensave-cli'
           $release = gh api "repos/$repo/releases/latest" | ConvertFrom-Json
           if ($LASTEXITCODE -ne 0) { throw 'Could not resolve the latest TokenSave release' }
           $tag = $release.tag_name
